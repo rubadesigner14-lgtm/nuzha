@@ -83,8 +83,8 @@ const NZ={cur:null,comp:null,tpl:null,
   const t=document.createElement('template');t.innerHTML=S.tpl;this.tpl=t.content;
   const C=new Function('DCLogic',S.js+'\n;return Component;')(DCLogic);
   this.comp=new C({});const box=document.getElementById('screen');box.innerHTML='';this.render(true);
-  if(push!==false&&location.hash!=='#'+name)history.pushState(null,'','#'+name);
-  if(this.comp.componentDidMount)this.comp.componentDidMount();
+  try{if(this.comp.componentDidMount)this.comp.componentDidMount();}catch(e){console.error(e);}
+  try{if(push!==false&&location.hash!=='#'+name)history.pushState(null,'','#'+name);}catch(e){}
   document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.s===name));},
  render(first){const vals=this.comp.renderVals?this.comp.renderVals()||{}:{};const out=[];for(const c of this.tpl.childNodes)build(c,vals,out);
   const box=document.getElementById('screen');const els=out.filter(n=>n.nodeType===1);
